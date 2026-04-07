@@ -1,0 +1,18 @@
+{
+  "name": "asta-lakshmi-trading",
+  "version": "1.0.0",
+  "description": "Asta Lakshmi Trading Company - Coal & Mineral Wholesale",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["coal", "anthracite", "minerals", "trading"],
+  "author": "Asta Lakshmi Trading Company",
+  "license": "ISC",
+  "dependencies": {
+    "gsap": "^3.14.2",
+    "vite": "^8.0.6"
+  }
+}

@@ -122,7 +122,43 @@ const PRODUCTS = [
     hsn: '2713',
     image: 'images/products/anthracite-filter-media.png',
     badge: 'Specialized',
-    description: '1.2 to 2.4mm precision-graded anthracite filter media for water treatment and advanced filtration applications. Custom sizes available on request. Delivery within 7 days, packaging as per customer choice.'
+    description: '1.2 to 2.4mm precision-graded anthracite filter media — the most widely specified size for municipal and industrial dual-media filter beds. Custom sizes available on request. Delivery within 7 days.'
+  },
+  {
+    id: 'anthracite-filter-0.5-1',
+    name: 'Anthracite Filter Media 0.5-1mm',
+    category: 'filter-media',
+    categoryLabel: 'Filter Media',
+    moq: '10 Tonne',
+    size: '0.5-1mm',
+    hsn: '2713',
+    image: 'images/products/anthracite-filter-media.png',
+    badge: 'Ultra Fine',
+    description: 'Ultra-fine grade anthracite filter media for advanced water purification and high-precision filtration. Delivers exceptional turbidity removal and fine particle retention in polishing and tertiary treatment systems.'
+  },
+  {
+    id: 'anthracite-filter-1-2',
+    name: 'Anthracite Filter Media 1-2mm',
+    category: 'filter-media',
+    categoryLabel: 'Filter Media',
+    moq: '10 Tonne',
+    size: '1-2mm',
+    hsn: '2713',
+    image: 'images/products/anthracite-filter-media.png',
+    badge: 'Fine Grade',
+    description: 'Fine grade anthracite filter media ideal for polishing filters, tertiary treatment, and high-clarity water applications. Precision-screened for uniform particle distribution and consistent filtration performance.'
+  },
+  {
+    id: 'anthracite-filter-1.2-2.4',
+    name: 'Anthracite Filter Media 1.2-2.4mm',
+    category: 'filter-media',
+    categoryLabel: 'Filter Media',
+    moq: '10 Tonne',
+    size: '1.2-2.4mm',
+    hsn: '2713',
+    image: 'images/products/anthracite-filter-media.png',
+    badge: 'Standard WTP',
+    description: 'Standard water treatment grade — the most widely specified size for municipal and industrial dual-media filter beds. Meets international water treatment standards with 80-92% fixed carbon content.'
   },
   {
     id: 'anthracite-media-05',
@@ -130,7 +166,7 @@ const PRODUCTS = [
     category: 'filter-media',
     categoryLabel: 'Filter Media',
     moq: '10 Tonne',
-    size: '0.5-1.2mm',
+    size: '0.5-1mm',
     hsn: '2713',
     image: productSVG('Anthracite Media 0.5mm', '#0d1520', '#152535', '💧', '#5B9BD5'),
     badge: 'Specialized',

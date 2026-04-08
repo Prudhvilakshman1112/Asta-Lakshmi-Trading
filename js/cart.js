@@ -56,8 +56,9 @@ class Cart {
       this.items.push({
         id: product.id,
         name: product.name,
-        price: product.price,
-        priceUnit: product.priceUnit,
+        category: product.categoryLabel || product.category,
+        size: product.size,
+        moq: product.moq,
         image: product.image,
         qty: qty
       });
@@ -65,7 +66,7 @@ class Cart {
     this.save();
     this.updateBadge();
     this.renderCart();
-    this.showToast(`${product.name} added to cart`);
+    this.showToast(`${product.name} added to inquiry`);
   }
 
   removeItem(id) {
@@ -148,7 +149,7 @@ class Cart {
         <img class="cart-item-img" src="${item.image}" alt="${item.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%231a1a1a%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 fill=%22%23C9A54E%22 font-size=%2214%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22 dy=%22.35em%22>AL</text></svg>'">
         <div class="cart-item-info">
           <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}/${item.priceUnit}</div>
+          <div class="cart-item-price" style="font-size:0.72rem;color:var(--gold);font-style:italic;">Price on Request · ${item.category || ''}</div>
         </div>
         <div class="cart-item-qty">
           <button onclick="window.cart.updateQty('${item.id}', -1)">−</button>
@@ -162,11 +163,11 @@ class Cart {
 
   generateMessage() {
     if (this.items.length === 0) return '';
-    let msg = 'Hello Asta Lakshmi Trading Company,%0A%0AI am interested in the following products:%0A%0A';
+    let msg = 'Hello Asta Lakshmi Trading Company,%0A%0AI am interested in the following products (please share your best rates):%0A%0A';
     this.items.forEach((item, i) => {
-      msg += `${i + 1}. ${item.name} - Qty: ${item.qty} ${item.priceUnit}(s) @ ₹${item.price.toLocaleString('en-IN')}/${item.priceUnit}%0A`;
+      msg += `${i + 1}. ${item.name} - Qty: ${item.qty}%0A`;
     });
-    msg += '%0APlease provide the best quote.%0A%0AThank you.';
+    msg += '%0APlease provide the best quote at your earliest convenience.%0A%0AThank you.';
     return msg;
   }
 
@@ -178,24 +179,24 @@ class Cart {
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     } else {
       const subject = encodeURIComponent('Product Inquiry - Asta Lakshmi Trading Company');
-      let body = 'Hello Asta Lakshmi Trading Company,\n\nI am interested in the following products:\n\n';
+      let body = 'Hello Asta Lakshmi Trading Company,\n\nI am interested in the following products (please share your best rates):\n\n';
       this.items.forEach((item, i) => {
-        body += `${i + 1}. ${item.name} - Qty: ${item.qty} ${item.priceUnit}(s) @ ₹${item.price.toLocaleString('en-IN')}/${item.priceUnit}\n`;
+        body += `${i + 1}. ${item.name} - Qty: ${item.qty}\n`;
       });
-      body += '\nPlease provide the best quote.\n\nThank you.';
+      body += '\nPlease provide the best quote at your earliest convenience.\n\nThank you.';
       window.open(`mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${encodeURIComponent(body)}`, '_blank');
     }
   }
 
   // Single product quick quote
   quickQuote(product, channel = 'whatsapp') {
-    const msg = `Hello Asta Lakshmi Trading,%0A%0AI am interested in ${product.name}.%0APrice: ₹${product.price.toLocaleString('en-IN')}/${product.priceUnit}%0A%0APlease provide the best quote.`;
+    const msg = `Hello Asta Lakshmi Trading,%0A%0AI am interested in ${product.name}.%0ASize: ${product.size}%0AMOQ: ${product.moq}%0A%0APlease provide your best price and availability.`;
     
     if (channel === 'whatsapp') {
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
     } else {
       const subject = encodeURIComponent(`Inquiry: ${product.name} - Asta Lakshmi Trading`);
-      let body = `Hello Asta Lakshmi Trading Company,\n\nI am interested in ${product.name}.\nPrice: ₹${product.price.toLocaleString('en-IN')}/${product.priceUnit}\n\nPlease provide the best quote.\n\nThank you.`;
+      let body = `Hello Asta Lakshmi Trading Company,\n\nI am interested in ${product.name}.\nSize: ${product.size}\nMOQ: ${product.moq}\n\nPlease provide your best price and availability.\n\nThank you.`;
       window.open(`mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${encodeURIComponent(body)}`, '_blank');
     }
   }

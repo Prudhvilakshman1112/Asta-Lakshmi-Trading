@@ -2163,3 +2163,465 @@ section {
   .modal-actions { flex-direction: column; }
 }
 
+
+/* =============================================
+   VIZAG PORT SECTION
+   ============================================= */
+.port-section {
+  padding: 0;
+  overflow: hidden;
+}
+
+.port-image-wrapper {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+.port-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+  filter: brightness(0.55) saturate(1.2);
+  transition: transform 0.8s ease;
+}
+
+.port-image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+.port-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.4) 50%, rgba(201,165,78,0.08) 100%);
+  display: flex;
+  align-items: center;
+}
+
+.port-overlay-content {
+  max-width: 560px;
+  padding: 40px 0;
+}
+
+/* =============================================
+   ANTHRACITE FILTER MEDIA HIGHLIGHT
+   ============================================= */
+.fmh-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.fmh-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.fmh-feature {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.fmh-feature-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(145deg, rgba(201,165,78,0.1), rgba(201,165,78,0.05));
+  border: 1px solid rgba(201,165,78,0.15);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fmh-feature strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+}
+
+.fmh-feature p {
+  font-size: 0.8rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.fmh-img-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 60px rgba(74,158,191,0.08);
+  border: 1px solid rgba(74,158,191,0.15);
+}
+
+.fmh-img-wrapper img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.fmh-fallback {
+  width: 100%;
+  height: 480px;
+  background: linear-gradient(135deg, #0a1520 0%, #142030 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.fmh-size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(74,158,191,0.15);
+}
+
+.size-chip {
+  padding: 8px 18px;
+  background: rgba(74,158,191,0.08);
+  border: 1px solid rgba(74,158,191,0.2);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  color: #7BC8E0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+
+.size-chip:hover, .active-chip {
+  background: rgba(74,158,191,0.18);
+  border-color: rgba(74,158,191,0.5);
+  color: #B0E4F5;
+  box-shadow: 0 0 16px rgba(74,158,191,0.2);
+}
+
+/* =============================================
+   ANTHRACITE FILTER MEDIA SIZE SELECTOR
+   ============================================= */
+.afm-size-selector {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.afm-size-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.afm-size-btn {
+  background: rgba(74,158,191,0.06);
+  border: 1.5px solid rgba(74,158,191,0.2);
+  border-radius: var(--radius-md);
+  padding: 20px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition-spring);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.afm-size-btn:hover {
+  background: rgba(74,158,191,0.12);
+  border-color: rgba(74,158,191,0.45);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(74,158,191,0.12);
+}
+
+.afm-size-btn.active {
+  background: linear-gradient(145deg, rgba(74,158,191,0.2), rgba(74,158,191,0.1));
+  border-color: rgba(74,158,191,0.6);
+  box-shadow: 0 0 30px rgba(74,158,191,0.2), 0 8px 30px rgba(74,158,191,0.1);
+  transform: translateY(-4px);
+}
+
+.afm-size-label {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #7BC8E0;
+  letter-spacing: 0.3px;
+}
+
+.afm-size-btn.active .afm-size-label {
+  color: #B0E4F5;
+}
+
+.afm-size-sub {
+  font-size: 0.62rem;
+  color: var(--white-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-family: var(--font-mono);
+}
+
+.afm-info-panel {
+  background: linear-gradient(145deg, rgba(74,158,191,0.06), rgba(74,158,191,0.02));
+  border: 1px solid rgba(74,158,191,0.18);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  backdrop-filter: blur(12px);
+}
+
+.afm-selected-size {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--white-muted);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.afm-selected-size strong {
+  color: #7BC8E0;
+  font-size: 1rem;
+}
+
+.afm-desc {
+  color: var(--white-muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.afm-specs-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.afm-spec {
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+}
+
+.afm-spec-label {
+  font-size: 0.6rem;
+  color: var(--white-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+
+.afm-spec-val {
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.afm-price-note {
+  padding: 14px 20px;
+  background: rgba(201,165,78,0.06);
+  border: 1px solid rgba(201,165,78,0.15);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.afm-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Specialty badge for AFM section on products page */
+.afm-products-header {
+  text-align: center;
+  padding: 80px 0 48px;
+}
+
+.afm-specialty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  background: linear-gradient(135deg, rgba(74,158,191,0.12), rgba(74,158,191,0.06));
+  border: 1px solid rgba(74,158,191,0.3);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7BC8E0;
+  margin-bottom: 24px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+/* Filter button special highlight for filter media */
+.filter-btn-special {
+  background: linear-gradient(135deg, rgba(74,158,191,0.15), rgba(74,158,191,0.08)) !important;
+  border-color: rgba(74,158,191,0.35) !important;
+  color: #7BC8E0 !important;
+}
+
+.filter-btn-special:hover, .filter-btn-special.active {
+  background: linear-gradient(135deg, rgba(74,158,191,0.3), rgba(74,158,191,0.15)) !important;
+  border-color: rgba(74,158,191,0.6) !important;
+  color: #B0E4F5 !important;
+}
+
+/* =============================================
+   PRODUCT CARD — QUOTE BADGE
+   ============================================= */
+.product-card-quote-badge {
+  font-size: 0.7rem;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-style: italic;
+  margin-bottom: 18px;
+  padding: 6px 14px;
+  background: rgba(201,165,78,0.06);
+  border: 1px solid rgba(201,165,78,0.12);
+  border-radius: 50px;
+  display: inline-block;
+}
+
+.spec-tag.size-tag {
+  background: rgba(201,165,78,0.08);
+  border-color: rgba(201,165,78,0.15);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* =============================================
+   MODAL — PRICE INFO (no price)
+   ============================================= */
+.modal-price-info {
+  padding: 14px 20px;
+  background: rgba(201,165,78,0.06);
+  border: 1px solid rgba(201,165,78,0.15);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  color: var(--gold-light);
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.modal-size-highlight {
+  color: var(--gold) !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+}
+
+/* =============================================
+   RESPONSIVE — NEW SECTIONS (all breakpoints)
+   ============================================= */
+
+/* ---- Tablet (≤1024px) ---- */
+@media (max-width: 1024px) {
+  /* Port banner */
+  .port-image-wrapper { height: 360px; }
+  .port-overlay-content { max-width: 100%; }
+
+  /* Filter media highlight — stack vertically */
+  .fmh-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .fmh-img-wrapper img { height: 320px; }
+  .fmh-features { grid-template-columns: 1fr 1fr; }
+
+  /* AFM size selector — 3 columns */
+  .afm-size-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .afm-size-btn { padding: 18px 10px; }
+
+  /* AFM specs row */
+  .afm-specs-row { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---- Mobile (≤768px) — integrated into existing pattern ---- */
+@media (max-width: 768px) {
+  /* Port banner */
+  .port-image-wrapper { height: 260px; }
+  .port-overlay-content h2 { font-size: 1.4rem !important; }
+  .port-overlay-content p { font-size: 0.85rem !important; }
+
+  /* Filter media highlight */
+  .fmh-inner { grid-template-columns: 1fr; gap: 28px; }
+  .fmh-features { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fmh-feature-icon { width: 36px; height: 36px; font-size: 1.1rem; }
+  .fmh-feature strong { font-size: 0.82rem; }
+  .fmh-feature p { font-size: 0.74rem; }
+  .fmh-img-wrapper img { height: 240px; }
+  .fmh-size-chips { gap: 6px; padding: 12px; }
+  .size-chip { font-size: 0.72rem; padding: 6px 12px; }
+
+  /* AFM size selector — 3 columns (2 rows of 3) */
+  .afm-size-selector { max-width: 100%; }
+  .afm-size-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .afm-size-btn { padding: 14px 8px; gap: 4px; }
+  .afm-size-label { font-size: 0.92rem; }
+  .afm-size-sub { font-size: 0.56rem; letter-spacing: 1px; }
+
+  /* AFM info panel */
+  .afm-info-panel { padding: 20px 14px; }
+  .afm-selected-size { font-size: 0.72rem; margin-bottom: 10px; }
+  .afm-desc { font-size: 0.85rem; margin-bottom: 18px; }
+  .afm-specs-row { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+  .afm-spec { padding: 10px 12px; }
+  .afm-spec-label { font-size: 0.55rem; margin-bottom: 4px; }
+  .afm-spec-val { font-size: 0.78rem; }
+  .afm-price-note { font-size: 0.78rem; padding: 10px 14px; margin-bottom: 16px; }
+  .afm-actions { flex-direction: column; gap: 10px; }
+  .afm-actions .btn { width: 100%; justify-content: center; }
+
+  /* AFM products header */
+  .afm-products-header { padding: 50px 0 32px; }
+  .afm-specialty-badge { font-size: 0.65rem; padding: 8px 18px; }
+
+  /* Product card quote badge */
+  .product-card-quote-badge { font-size: 0.65rem; padding: 5px 10px; }
+}
+
+/* ---- Small phone (≤400px) — integrated into existing pattern ---- */
+@media (max-width: 400px) {
+  /* Port banner */
+  .port-image-wrapper { height: 220px; }
+  .port-overlay-content h2 { font-size: 1.15rem !important; }
+  .port-overlay-content p { display: none; }
+
+  /* Filter media highlight */
+  .fmh-features { grid-template-columns: 1fr; gap: 10px; }
+  .fmh-feature { gap: 10px; }
+  .fmh-img-wrapper img { height: 200px; }
+
+  /* AFM size selector — 3×2 grid (tight) */
+  .afm-size-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .afm-size-btn { padding: 12px 4px; border-radius: var(--radius-sm); }
+  .afm-size-label { font-size: 0.8rem; }
+  .afm-size-sub { font-size: 0.48rem; letter-spacing: 0.5px; }
+
+  /* AFM info panel */
+  .afm-info-panel { padding: 16px 12px; }
+  .afm-specs-row { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .afm-spec { padding: 8px 10px; }
+  .afm-actions .btn { font-size: 0.78rem; padding: 10px 14px; }
+
+  /* Product card quote badge — hide on very small to save space */
+  .product-card-quote-badge { display: none; }
+}

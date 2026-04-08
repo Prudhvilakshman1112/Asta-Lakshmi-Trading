@@ -62,17 +62,18 @@ window.renderProductCards = function(container, products, limit) {
       <div class="product-card-img-wrapper">
         ${p.badge ? `<span class="product-card-badge">${p.badge}</span>` : ''}
         <img class="product-card-img" src="${p.image}" alt="${p.name}" loading="lazy"
-          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 340%22><defs><linearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%230d0d0d%22/><stop offset=%22100%25%22 style=%22stop-color:%231a1a1a%22/></linearGradient></defs><rect fill=%22url(%23bg)%22 width=%22600%22 height=%22340%22/><text x=%22300%22 y=%22160%22 fill=%22%23C9A54E%22 font-size=%2220%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22>${encodeURIComponent(p.name)}</text><text x=%22300%22 y=%22190%22 fill=%22%23888%22 font-size=%2211%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 letter-spacing=%223%22>ASTA LAKSHMI TRADING</text></svg>'">
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 340%22><defs><linearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%230d0d0d%22/><stop offset=%22100%25%22 style=%22stop-color:%231a1a1a%22/></linearGradient></defs><rect fill=%22url(%23bg)%22 width=%22600%22 height=%22340%22/><text x=%22300%22 y=%22160%22 fill=%22%23C9A54E%22 font-size=%2220%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22>${encodeURIComponent(p.name)}</text><text x=%22300%22 y=%22190%22 fill=%22%23888%22 font-size=%2211%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 letter-spacing=%223%22>ASTA LAKSHMI TRADING</text></svg>'"
+        >
       </div>
       <div class="product-card-body">
         <div class="product-card-category">${p.categoryLabel}</div>
         <h3 class="product-card-title">${p.name}</h3>
         <div class="product-card-specs">
-          <span class="spec-tag">Size: ${p.size}</span>
+          <span class="spec-tag size-tag">📐 ${p.size}</span>
           <span class="spec-tag">HSN: ${p.hsn}</span>
           <span class="spec-tag">MOQ: ${p.moq}</span>
         </div>
-        <div class="product-card-price">₹${p.price.toLocaleString('en-IN')} <span>/ ${p.priceUnit}</span></div>
+        <div class="product-card-quote-badge">Price on Request — Contact for Quote</div>
         <div class="product-card-footer">
           <button class="btn btn-primary btn-sm" onclick="window.cart.addItem(window.PRODUCTS.find(x=>x.id==='${p.id}'))">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -91,36 +92,31 @@ window.openProductModal = function(id) {
   if (!p) return;
   const overlay = document.getElementById('product-modal');
   if (!overlay) return;
-
   overlay.innerHTML = `
     <div class="modal">
       <button class="modal-close" onclick="document.getElementById('product-modal').classList.remove('active')">✕</button>
       <img class="modal-img" src="${p.image}" alt="${p.name}"
-        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 340%22><defs><linearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%230d0d0d%22/><stop offset=%22100%25%22 style=%22stop-color:%231a1a1a%22/></linearGradient></defs><rect fill=%22url(%23bg)%22 width=%22600%22 height=%22340%22/><text x=%22300%22 y=%22160%22 fill=%22%23C9A54E%22 font-size=%2224%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22>${encodeURIComponent(p.name)}</text><text x=%22300%22 y=%22195%22 fill=%22%23888%22 font-size=%2212%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 letter-spacing=%223%22>ASTA LAKSHMI TRADING</text></svg>'">
+        onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 340%22><defs><linearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22><stop offset=%220%25%22 style=%22stop-color:%230d0d0d%22/><stop offset=%22100%25%22 style=%22stop-color:%231a1a1a%22/></linearGradient></defs><rect fill=%22url(%23bg)%22 width=%22600%22 height=%22340%22/><text x=%22300%22 y=%22160%22 fill=%22%23C9A54E%22 font-size=%2224%22 font-family=%22Georgia,serif%22 font-weight=%22700%22 text-anchor=%22middle%22>${encodeURIComponent(p.name)}</text><text x=%22300%22 y=%22195%22 fill=%22%23888%22 font-size=%2212%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 letter-spacing=%223%22>ASTA LAKSHMI TRADING</text></svg>'"
+      >
       <div class="modal-body">
         <div class="modal-category">${p.categoryLabel}</div>
         <h2 class="modal-title">${p.name}</h2>
-        <div class="modal-price">₹${p.price.toLocaleString('en-IN')} <span style="font-size:0.9rem;color:#888">/ ${p.priceUnit}</span></div>
+        <div class="modal-price-info">💬 Price is negotiable — Contact owner for best rates</div>
         <div class="modal-specs">
-          <div class="modal-spec"><div class="modal-spec-label">Size</div><div class="modal-spec-value">${p.size}</div></div>
+          <div class="modal-spec"><div class="modal-spec-label">Size</div><div class="modal-spec-value modal-size-highlight">${p.size}</div></div>
           <div class="modal-spec"><div class="modal-spec-label">HSN Code</div><div class="modal-spec-value">${p.hsn}</div></div>
           <div class="modal-spec"><div class="modal-spec-label">Min Order</div><div class="modal-spec-value">${p.moq}</div></div>
           <div class="modal-spec"><div class="modal-spec-label">Category</div><div class="modal-spec-value">${p.categoryLabel}</div></div>
         </div>
         <p class="modal-desc">${p.description}</p>
-        <div class="qty-selector">
-          <label>Quantity:</label>
-          <input type="number" class="qty-input" id="modal-qty" value="1" min="1">
-          <span style="color:#888;font-size:0.85rem">${p.priceUnit}(s)</span>
-        </div>
         <div class="modal-actions">
-          <button class="btn btn-primary" onclick="window.cart.addItem(window.PRODUCTS.find(x=>x.id==='${p.id}'), parseInt(document.getElementById('modal-qty').value)||1); document.getElementById('product-modal').classList.remove('active');">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            Add to Cart
+          <button class="btn btn-primary" onclick="window.cart.addItem(window.PRODUCTS.find(x=>x.id==='${p.id}'), 1); document.getElementById('product-modal').classList.remove('active');">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            Add to Inquiry
           </button>
           <button class="btn btn-whatsapp" onclick="window.cart.quickQuote(window.PRODUCTS.find(x=>x.id==='${p.id}'), 'whatsapp')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.615-1.46A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.16 0-4.16-.684-5.8-1.846l-.416-.296-2.735.866.72-2.633-.325-.432A9.723 9.723 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
-            WhatsApp
+            WhatsApp Quote
           </button>
         </div>
       </div>
